@@ -1,0 +1,207 @@
+--// SAMMY LAGGER FULL UI + LOADING + DISCORD
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local discordLink = "https://discord.gg/ejfaubHRa"
+
+-- COLORS
+local C = {
+	bg = Color3.fromRGB(10,2,3),
+	panel = Color3.fromRGB(18,5,6),
+	red = Color3.fromRGB(200,25,30),
+	gold = Color3.fromRGB(255,200,70),
+	white = Color3.fromRGB(255,255,255),
+	gray = Color3.fromRGB(180,180,180)
+}
+
+-- GUI
+local gui = Instance.new("ScreenGui", playerGui)
+gui.Name = "SAMMY_LAGGER"
+gui.ResetOnSpawn = false
+
+-- =========================
+-- LOADING PANEL
+-- =========================
+
+local load = Instance.new("Frame", gui)
+load.Size = UDim2.new(0,460,0,300)
+load.Position = UDim2.new(0.5,-230,0.5,-150)
+load.BackgroundColor3 = C.panel
+Instance.new("UICorner", load).CornerRadius = UDim.new(0,14)
+
+local stroke = Instance.new("UIStroke", load)
+stroke.Color = C.red
+stroke.Thickness = 2
+
+-- TITLE
+local title = Instance.new("TextLabel", load)
+title.Size = UDim2.new(1,0,0,40)
+title.BackgroundTransparency = 1
+title.Text = "SAMMY LAGGER"
+title.Font = Enum.Font.GothamBlack
+title.TextSize = 20
+title.TextColor3 = C.gold
+
+-- AVATAR
+local avatar = Instance.new("ImageLabel", load)
+avatar.Size = UDim2.new(0,85,0,85)
+avatar.Position = UDim2.new(0,20,0,60)
+avatar.BackgroundTransparency = 1
+avatar.Image = "https://www.roblox.com/headshot-thumbnail/image?userId="..player.UserId.."&width=420&height=420&format=png"
+
+-- NAME
+local name = Instance.new("TextLabel", load)
+name.Size = UDim2.new(1,-130,0,30)
+name.Position = UDim2.new(0,120,0,70)
+name.BackgroundTransparency = 1
+name.Text = player.DisplayName
+name.Font = Enum.Font.GothamBold
+name.TextSize = 18
+name.TextColor3 = C.white
+name.TextXAlignment = Enum.TextXAlignment.Left
+
+-- LOADING TEXT
+local status = Instance.new("TextLabel", load)
+status.Size = UDim2.new(1,-130,0,30)
+status.Position = UDim2.new(0,120,0,100)
+status.BackgroundTransparency = 1
+status.Text = "Bypassing modules..."
+status.Font = Enum.Font.Gotham
+status.TextSize = 14
+status.TextColor3 = C.gray
+status.TextXAlignment = Enum.TextXAlignment.Left
+
+-- FEATURES
+local features = Instance.new("TextLabel", load)
+features.Size = UDim2.new(1,-40,0,60)
+features.Position = UDim2.new(0,20,0,150)
+features.BackgroundTransparency = 1
+features.Text = "✔ Secure System\n✔ Optimized UI\n✔ Clean Execution"
+features.Font = Enum.Font.Gotham
+features.TextSize = 14
+features.TextColor3 = C.white
+features.TextXAlignment = Enum.TextXAlignment.Left
+
+-- DISCORD SECTION (INSIDE LOADING)
+local dcFrame = Instance.new("Frame", load)
+dcFrame.Size = UDim2.new(1,-40,0,80)
+dcFrame.Position = UDim2.new(0,20,1,-90)
+dcFrame.BackgroundColor3 = Color3.fromRGB(15,5,6)
+Instance.new("UICorner", dcFrame).CornerRadius = UDim.new(0,10)
+
+local dcText = Instance.new("TextLabel", dcFrame)
+dcText.Size = UDim2.new(1,-10,0,20)
+dcText.Position = UDim2.new(0,10,0,5)
+dcText.BackgroundTransparency = 1
+dcText.Text = "JOIN DISCORD FOR MORE SCRIPT"
+dcText.Font = Enum.Font.GothamBold
+dcText.TextSize = 12
+dcText.TextColor3 = C.white
+dcText.TextXAlignment = Enum.TextXAlignment.Left
+
+local linkText = Instance.new("TextLabel", dcFrame)
+linkText.Size = UDim2.new(1,-10,0,20)
+linkText.Position = UDim2.new(0,10,0,25)
+linkText.BackgroundTransparency = 1
+linkText.Text = discordLink
+linkText.Font = Enum.Font.Gotham
+linkText.TextSize = 11
+linkText.TextColor3 = C.gray
+linkText.TextXAlignment = Enum.TextXAlignment.Left
+
+-- BUTTONS
+local join = Instance.new("TextButton", dcFrame)
+join.Size = UDim2.new(0.48,-10,0,25)
+join.Position = UDim2.new(0,5,1,-30)
+join.BackgroundColor3 = C.red
+join.Text = "JOIN"
+join.Font = Enum.Font.GothamBlack
+join.TextSize = 11
+join.TextColor3 = C.white
+Instance.new("UICorner", join).CornerRadius = UDim.new(0,6)
+
+local copy = Instance.new("TextButton", dcFrame)
+copy.Size = UDim2.new(0.48,-10,0,25)
+copy.Position = UDim2.new(0.52,0,1,-30)
+copy.BackgroundColor3 = C.gold
+copy.Text = "COPY"
+copy.Font = Enum.Font.GothamBlack
+copy.TextSize = 11
+copy.TextColor3 = Color3.fromRGB(20,10,10)
+Instance.new("UICorner", copy).CornerRadius = UDim.new(0,6)
+
+join.MouseButton1Click:Connect(function()
+	pcall(function()
+		setclipboard(discordLink)
+	end)
+	pcall(function()
+		game:GetService("GuiService"):OpenBrowserWindow(discordLink)
+	end)
+end)
+
+copy.MouseButton1Click:Connect(function()
+	pcall(function()
+		setclipboard(discordLink)
+	end)
+end)
+
+-- LOADING ANIMATION
+task.spawn(function()
+	while load.Parent do
+		status.Text = "Bypassing modules."
+		task.wait(0.5)
+		status.Text = "Bypassing modules.."
+		task.wait(0.5)
+		status.Text = "Bypassing modules..."
+		task.wait(0.5)
+	end
+end)
+
+-- 3 MIN LOADING BAR
+local barBG = Instance.new("Frame", load)
+barBG.Size = UDim2.new(1,-40,0,6)
+barBG.Position = UDim2.new(0,20,1,-5)
+barBG.BackgroundColor3 = Color3.fromRGB(40,10,10)
+Instance.new("UICorner", barBG).CornerRadius = UDim.new(1,0)
+
+local bar = Instance.new("Frame", barBG)
+bar.Size = UDim2.new(0,0,1,0)
+bar.BackgroundColor3 = C.gold
+Instance.new("UICorner", bar).CornerRadius = UDim.new(1,0)
+
+TweenService:Create(bar, TweenInfo.new(180), {
+	Size = UDim2.new(1,0,1,0)
+}):Play()
+
+task.wait(180)
+load:Destroy()
+
+-- =========================
+-- MAIN UI
+-- =========================
+
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0,340,0,200)
+main.Position = UDim2.new(1,-360,0,20)
+main.BackgroundColor3 = C.bg
+main.Active = true
+main.Draggable = true
+Instance.new("UICorner", main).CornerRadius = UDim.new(0,12)
+
+local top = Instance.new("Frame", main)
+top.Size = UDim2.new(1,0,0,40)
+top.BackgroundColor3 = C.red
+
+local t = Instance.new("TextLabel", top)
+t.Size = UDim2.new(1,0,1,0)
+t.BackgroundTransparency = 1
+t.Text = "SAMMY LAGGER"
+t.Font = Enum.Font.GothamBlack
+t.TextSize = 16
+t.TextColor3 = C.white
+
+print("SAMMY LAGGER LOADED")
